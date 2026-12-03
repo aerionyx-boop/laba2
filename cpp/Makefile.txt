@@ -1,7 +1,7 @@
 .SILENT:
 MAKEFLAGS += --no-print-directory
 
-LAB1 ?= ../../Лаба 1/lab1_json/cpp
+LAB1 ?= ../../Лаба 1/cpp
 CXXFLAGS ?= -O2 -Wall -Wextra -Wpedantic
 CPP_VERSION := -std=c++17
 TARGETS := expr set partition subsets tree hash_analysis folding lru
