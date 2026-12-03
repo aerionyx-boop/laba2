@@ -1,0 +1,42 @@
+.SILENT:
+MAKEFLAGS += --no-print-directory
+
+LAB1 ?= ../../Лаба 1/lab1_json/cpp
+CXXFLAGS ?= -O2 -Wall -Wextra -Wpedantic
+CPP_VERSION := -std=c++17
+TARGETS := expr set partition subsets tree hash_analysis folding lru
+
+empty :=
+space := $(empty) $(empty)
+LAB1_DEPS := $(subst $(space),\$(space),$(LAB1))
+
+.PHONY: all clean
+
+all: $(TARGETS)
+
+expr: task1_expr.cpp $(LAB1_DEPS)/MyStack.cpp $(LAB1_DEPS)/ForwardList.cpp $(LAB1_DEPS)/MyStack.hpp $(LAB1_DEPS)/ForwardList.hpp $(LAB1_DEPS)/Data.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CPP_VERSION) -I"$(LAB1)" $(LDFLAGS) -o $@ $< "$(LAB1)/MyStack.cpp" "$(LAB1)/ForwardList.cpp" $(LDLIBS)
+
+set: task2_set.cpp MySet.cpp MyHashTable.cpp MySet.hpp MyHashTable.hpp $(LAB1_DEPS)/json.hpp $(LAB1_DEPS)/Data.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CPP_VERSION) -I"$(LAB1)" $(LDFLAGS) -o $@ $< MySet.cpp MyHashTable.cpp $(LDLIBS)
+
+partition: task3_partition.cpp MySet.cpp MyHashTable.cpp MySet.hpp MyHashTable.hpp $(LAB1_DEPS)/Data.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CPP_VERSION) -I"$(LAB1)" $(LDFLAGS) -o $@ $< MySet.cpp MyHashTable.cpp $(LDLIBS)
+
+subsets: task4_subsets.cpp MySet.cpp MyHashTable.cpp MySet.hpp MyHashTable.hpp $(LAB1_DEPS)/MyArray.cpp $(LAB1_DEPS)/MyArray.hpp $(LAB1_DEPS)/Data.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CPP_VERSION) -I"$(LAB1)" $(LDFLAGS) -o $@ $< MySet.cpp MyHashTable.cpp "$(LAB1)/MyArray.cpp" $(LDLIBS)
+
+tree: task5_tree.cpp LevelSearchTree.cpp LevelSearchTree.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CPP_VERSION) $(LDFLAGS) -o $@ $< LevelSearchTree.cpp $(LDLIBS)
+
+hash_analysis: task6_analysis.cpp HashTables.cpp HashTables.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CPP_VERSION) $(LDFLAGS) -o $@ $< HashTables.cpp $(LDLIBS)
+
+folding: task6_folding.cpp HashTables.cpp HashTables.hpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CPP_VERSION) $(LDFLAGS) -o $@ $< HashTables.cpp $(LDLIBS)
+
+lru: task7_lru.cpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CPP_VERSION) $(LDFLAGS) -o $@ $< $(LDLIBS)
+
+clean:
+	$(RM) $(TARGETS)
